@@ -1,0 +1,22 @@
+{
+  "name": "billing-frontend",
+  "version": "1.0.0",
+  "description": "Billing System Frontend",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server . -p 3001 -c-1",
+    "dev": "live-server --port=3001 --open=/index.html",
+    "serve": "python3 -m http.server 3001",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["billing", "frontend", "invoice"],
+  "author": "VR Enterprises",
+  "license": "ISC",
+  "dependencies": {
+    "react-to-print": "^3.1.0"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  }
+}

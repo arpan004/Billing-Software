@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VR Enterprises - Billing Software</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="src/styles/main.css">
+</head>
+<body class="bg-gray-100">
+    <div id="app">
+        <!-- Login Page -->
+        <div id="loginPage" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-600 to-purple-700">
+            <div class="max-w-md w-full space-y-8 p-8">
+                <div class="text-center">
+                    <h1 class="text-4xl font-bold text-white mb-2">VR Enterprises</h1>
+                    <p class="text-blue-200 text-lg">Billing Software</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-xl p-8">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-bold text-gray-900">Sign In</h2>
+                        <p class="text-gray-600">Enter your credentials to access the system</p>
+                    </div>
+                    <form id="loginForm" method="post" action="javascript:void(0);" autocomplete="off">
+                        <div class="space-y-6">
+                            <div>
+                                <label for="username" class="text-sm font-medium text-gray-700 block mb-2">Username</label>
+                                <input type="text" id="username" name="username" required autocomplete="off"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    placeholder="Enter username">
+                            </div>
+                            <div>
+                                <label for="password" class="text-sm font-medium text-gray-700 block mb-2">Password</label>
+                                <input type="password" id="password" name="password" required autocomplete="new-password"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    placeholder="Enter password">
+                            </div>
+                            <div id="loginError" class="text-red-600 text-sm hidden"></div>
+                            <button type="submit" id="loginBtn"
+                                class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200">
+                                Sign In
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div id="dashboard" class="hidden">
+            <!-- Navigation -->
+            <nav class="bg-white shadow-lg">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="flex justify-between h-16">
+                        <div class="flex items-center">
+                            <h1 class="text-xl font-bold text-gray-900">VR Enterprises</h1>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span id="welcomeUser" class="text-gray-700"></span>
+                            <button id="logoutBtn" class="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-200">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Sidebar and Main Content -->
+            <div class="flex h-screen bg-gray-100">
+                <!-- Sidebar -->
+                <div class="w-64 bg-white shadow-lg">
+                    <div class="p-4">
+                        <ul class="space-y-2">
+                            <li>
+                                <a href="#" data-page="dashboardContent" class="nav-link flex items-center p-3 text-gray-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition duration-200">
+                                    <i class="fas fa-chart-line mr-3"></i>Dashboard
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" data-page="productsPage" class="nav-link flex items-center p-3 text-gray-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition duration-200">
+                                    <i class="fas fa-box mr-3"></i>Products
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" data-page="customersPage" class="nav-link flex items-center p-3 text-gray-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition duration-200">
+                                    <i class="fas fa-users mr-3"></i>Customers
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" data-page="billsPage" class="nav-link flex items-center p-3 text-gray-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition duration-200">
+                                    <i class="fas fa-file-invoice mr-3"></i>Bills
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" data-page="createBillPage" class="nav-link flex items-center p-3 text-gray-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition duration-200">
+                                    <i class="fas fa-plus mr-3"></i>Create Bill
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="flex-1 overflow-auto">
+                    <div id="mainContent" class="p-6">
+                        <!-- Dynamic content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="src/utils/utils.js"></script>
+    <script src="src/utils/api.js"></script>
+    <script src="src/utils/auth.js"></script>
+    <script src="src/components/dashboard.js"></script>
+    <script src="src/components/products.js"></script>
+    <script src="src/components/customers.js"></script>
+    <script src="src/components/bills.js"></script>
+    <script src="src/components/createBill.js"></script>
+    <script src="src/components/editBill.js"></script>
+    <script src="src/utils/app.js"></script>
+</body>
+</html>
