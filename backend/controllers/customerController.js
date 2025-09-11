@@ -165,7 +165,7 @@ const exportCustomers = async (req, res) => {
   }
 };
 
-// Get all customers for dropdown/selection (without pagination)
+// Get all customers for dropdown/selection
 const getAllCustomers = async (req, res) => {
   try {
     const { search = '' } = req.query;

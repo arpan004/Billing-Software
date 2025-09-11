@@ -55,8 +55,6 @@ const productSchema = new mongoose.Schema({
   timestamps: true
 });
 
-// Indexes for better performance
-// sku index removed as it's already unique in schema
 productSchema.index({ isActive: 1 }); // For active products filtering
 productSchema.index({ stock: 1, isActive: 1 }); // For low stock queries
 productSchema.index({ category: 1 }); // For category filtering

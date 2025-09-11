@@ -81,8 +81,7 @@ const billSchema = new mongoose.Schema({
   timestamps: true
 });
 
-// Indexes for better performance with large datasets
-// billNumber index removed as it's already unique in schema
+
 billSchema.index({ createdAt: -1 }); // For sorting by date
 billSchema.index({ paymentStatus: 1 }); // For filtering by status
 billSchema.index({ customer: 1 }); // For customer queries

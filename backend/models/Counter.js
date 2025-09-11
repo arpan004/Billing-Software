@@ -11,6 +11,4 @@ const counterSchema = new mongoose.Schema({
   }
 });
 
-// No need for _id index as MongoDB creates it automatically
-
 module.exports = mongoose.model('Counter', counterSchema);
